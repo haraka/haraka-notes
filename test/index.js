@@ -1,7 +1,7 @@
-const assert = require('node:assert/strict')
-const { describe, it, beforeEach } = require('node:test')
+import assert from 'node:assert/strict'
+import { describe, it, beforeEach } from 'node:test'
 
-const Notes = require('../index')
+import Notes from '../index.js'
 
 describe('notes', () => {
   let notes
@@ -23,11 +23,27 @@ describe('notes', () => {
   }
 
   for (const fn of functionList) {
-    it(`ignores attempts to redefine ${fn}`, () => {
-      notes[fn] = 'turd'
-      notes[fn]('turd')
+    it(`can't be redefined: ${fn}`, () => {
+      assert.throws(() => {
+        notes[fn] = 'turd'
+      }, TypeError)
+      assert.equal(typeof notes[fn], 'function')
     })
   }
+
+  it('constructs a subclass with getter-only get and set', () => {
+    class Sub extends Notes {
+      get get() {
+        return undefined
+      }
+      get set() {
+        return undefined
+      }
+    }
+    const sub = new Sub({ a: 1 })
+    assert.equal(sub.get('a'), 1)
+    assert.deepEqual(Object.keys(sub), ['a'])
+  })
 
   it('sets a top level value', () => {
     notes.set('foo', 'bar')
