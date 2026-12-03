@@ -29,6 +29,20 @@ const NoteBag = Object
 
 /** Notes on a connection, transaction or plugin, with path-based get and set. */
 class Notes extends NoteBag {
+  // declared as fields (defined, never assigned) so tsc emits them; the
+  // constructor locks them as non-enumerable, non-writable own properties.
+  // The semicolons stop `get` from parsing as a getter named `constructor`.
+  /**
+   * @readonly
+   * @type {SetFn}
+   */
+  set;
+  /**
+   * @readonly
+   * @type {GetFn}
+   */
+  get;
+
   /** @param {Record<string, any>} [notes] Initial notes. */
   constructor(notes) {
     super()
@@ -36,18 +50,19 @@ class Notes extends NoteBag {
       Object.assign(this, notes)
     }
 
-    // assigned for the declaration tsc emits, then locked: a note can't replace them
-    /** @type {SetFn} */
-    this.set = assignPathValue.bind(this)
-    /** @type {GetFn} */
-    this.get = getPathValue.bind(this)
-    for (const name of ['set', 'get']) {
-      Object.defineProperty(this, name, {
-        configurable: false,
-        enumerable: false,
-        writable: false,
-      })
-    }
+    Object.defineProperty(this, 'set', {
+      configurable: false,
+      enumerable: false,
+      writable: false,
+      value: assignPathValue.bind(this),
+    })
+
+    Object.defineProperty(this, 'get', {
+      configurable: false,
+      enumerable: false,
+      writable: false,
+      value: getPathValue.bind(this),
+    })
   }
 }
 

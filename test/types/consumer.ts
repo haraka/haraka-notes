@@ -12,6 +12,8 @@ const fromArray: unknown = notes.get(['x', 'y.z'])
 notes.anything = { nested: 1 }
 const direct: unknown = notes.seeded
 
+// @ts-expect-error get and set are read-only
+notes.get = () => 1
 // @ts-expect-error a path is a string or an array of strings
 notes.set(42, 'value')
 // @ts-expect-error get takes a path

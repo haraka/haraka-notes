@@ -31,6 +31,20 @@ describe('notes', () => {
     })
   }
 
+  it('constructs a subclass with getter-only get and set', () => {
+    class Sub extends Notes {
+      get get() {
+        return undefined
+      }
+      get set() {
+        return undefined
+      }
+    }
+    const sub = new Sub({ a: 1 })
+    assert.equal(sub.get('a'), 1)
+    assert.deepEqual(Object.keys(sub), ['a'])
+  })
+
   it('sets a top level value', () => {
     notes.set('foo', 'bar')
     assert.equal(notes.foo, 'bar')
