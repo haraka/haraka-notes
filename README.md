@@ -1,4 +1,4 @@
-# haraka-notes
+# @haraka/notes
 
 [![Build][ci-img]][ci-url] [![Qlty][qlty-img]][qlty-url] [![Cover][cov-img]][cov-url]
 
@@ -7,12 +7,14 @@ Notes are objects that exist on Haraka connections and transactions. Prior to th
 ## Usage
 
 ```js
-const Notes = require('haraka-notes')
+import Notes from '@haraka/notes'
 const myNote = new Notes()
 
 myNote.set('some.path', 'a value') // { some: {path: 'a value'}}
 myNote.get('some.path') // 'a value'
 ```
+
+The package is ESM and requires Node 24+. CommonJS code can still `require('@haraka/notes')`, which returns the class.
 
 ### set (path, value, [onlyWhenUndefined])
 

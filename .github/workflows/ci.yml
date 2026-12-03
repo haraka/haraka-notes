@@ -20,6 +20,7 @@ jobs:
     uses: haraka/.github/.github/workflows/prettier.yml@master
     permissions:
       contents: write
+    secrets: inherit
     with:
       branch: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
 
@@ -43,3 +44,17 @@ jobs:
     uses: haraka/.github/.github/workflows/macos.yml@master
     permissions:
       contents: read
+
+  node-min:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.0.0
+      - run: npm install
+      - run: npm test

@@ -4,6 +4,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+### [2.0.0] - 2026-12-02
+
+- change: publish as @haraka/notes
+- change: convert to ESM, require Node 24+
+- change: exports map; no deep imports
+- feat: .d.ts generated from JSDoc
+- doc(README): show the ESM import
+
 ### [1.1.3] - 2026-05-19
 
 - fix(security): reject prototype path segments to prevent prototype pollution
@@ -66,3 +74,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 [1.1.1]: https://github.com/haraka/haraka-notes/releases/tag/v1.1.1
 [1.1.2]: https://github.com/haraka/haraka-notes/releases/tag/v1.1.2
 [1.1.3]: https://github.com/haraka/haraka-notes/releases/tag/v1.1.3
+[2.0.0]: https://github.com/haraka/haraka-notes/releases/tag/v2.0.0

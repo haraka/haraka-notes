@@ -1,7 +1,7 @@
-const assert = require('node:assert/strict')
-const { describe, it, beforeEach } = require('node:test')
+import assert from 'node:assert/strict'
+import { describe, it, beforeEach } from 'node:test'
 
-const Notes = require('../index')
+import Notes from '../index.js'
 
 describe('notes', () => {
   let notes
@@ -23,9 +23,11 @@ describe('notes', () => {
   }
 
   for (const fn of functionList) {
-    it(`ignores attempts to redefine ${fn}`, () => {
-      notes[fn] = 'turd'
-      notes[fn]('turd')
+    it(`can't be redefined: ${fn}`, () => {
+      assert.throws(() => {
+        notes[fn] = 'turd'
+      }, TypeError)
+      assert.equal(typeof notes[fn], 'function')
     })
   }
 

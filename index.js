@@ -1,32 +1,58 @@
-'use strict'
-
 // Path segments that would let a caller walk into a prototype and pollute
 // it process-wide. Rejected in both get() and set().
 const FORBIDDEN_SEGMENTS = new Set(['__proto__', 'constructor', 'prototype'])
 
-class Notes {
+/**
+ * Set the value at a path, creating objects along it as needed. An undefined
+ * path or value is ignored.
+ *
+ * @callback SetFn
+ * @param {string | string[]} path `'a.b.c'` or `['a', 'b', 'c']`.
+ * @param {unknown} value
+ * @param {boolean} [onlyWhenUndefined] Leave an existing value in place.
+ * @returns {void}
+ * @throws {TypeError} When a path segment is `__proto__`, `constructor` or `prototype`.
+ */
+
+/**
+ * Get the value at a path.
+ *
+ * @callback GetFn
+ * @param {string | string[]} path `'a.b.c'` or `['a', 'b', 'c']`.
+ * @returns {any} Undefined when any segment is missing.
+ * @throws {TypeError} When a path segment is `__proto__`, `constructor` or `prototype`.
+ */
+
+// typed as a record so any note can be read or written: notes.anything
+/** @type {new () => Record<string, any>} */
+const NoteBag = Object
+
+/** Notes on a connection, transaction or plugin, with path-based get and set. */
+class Notes extends NoteBag {
+  /** @param {Record<string, any>} [notes] Initial notes. */
   constructor(notes) {
+    super()
     if (notes && typeof notes === 'object') {
       Object.assign(this, notes)
     }
 
-    Object.defineProperty(this, 'set', {
-      configurable: false,
-      enumerable: false,
-      writable: false,
-      value: assignPathValue.bind(this),
-    })
-
-    Object.defineProperty(this, 'get', {
-      configurable: false,
-      enumerable: false,
-      writable: false,
-      value: getPathValue.bind(this),
-    })
+    // assigned for the declaration tsc emits, then locked: a note can't replace them
+    /** @type {SetFn} */
+    this.set = assignPathValue.bind(this)
+    /** @type {GetFn} */
+    this.get = getPathValue.bind(this)
+    for (const name of ['set', 'get']) {
+      Object.defineProperty(this, name, {
+        configurable: false,
+        enumerable: false,
+        writable: false,
+      })
+    }
   }
 }
 
-module.exports = Notes
+export default Notes
+export { Notes as 'module.exports' }
 
 function getSegments(path) {
   let segments
