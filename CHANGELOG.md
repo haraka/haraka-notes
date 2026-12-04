@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Unreleased
 
+### [2.0.1] - 2026-12-03
+
+- dep(eslint): bump version
+
 ### [2.0.0] - 2026-12-02
 
 - change: publish as @haraka/notes
@@ -75,3 +79,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 [1.1.2]: https://github.com/haraka/haraka-notes/releases/tag/v1.1.2
 [1.1.3]: https://github.com/haraka/haraka-notes/releases/tag/v1.1.3
 [2.0.0]: https://github.com/haraka/haraka-notes/releases/tag/v2.0.0
+[2.0.1]: https://github.com/haraka/haraka-notes/releases/tag/v2.0.1
